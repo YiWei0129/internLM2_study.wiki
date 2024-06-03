@@ -1,0 +1,10 @@
+Welcome to the internLM2_study wiki!
+
+1. InternLM2体系简介
+   （1）定义
+    千亿参数语言大模型，于2023年6月7日发布，2024年1月17日开源。
+   （2）版本
+    包含7B和20B两个规格，每个规格包含InternLM2-Base\InternLM2\InternLM2-Chat
+   （3）亮点
+      a）超长上下文；b）推理、数学、代码能力提升；c) 对话和创作能力提升；d) 支持工具多轮调用；e）有强大数理和数据分析能力；
+    
