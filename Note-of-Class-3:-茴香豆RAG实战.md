@@ -1,4 +1,4 @@
-**一、RAG介绍**
+# 一、RAG介绍
 0 RAG 概述
 针对新增知识，通常通过重新收集资料，再进行微调再训练的[方式，会遇到一些问题：](https://github.com/InternLM/Tutorial/blob/camp2/huixiangdou/readme.md#0-rag-%E6%A6%82%E8%BF%B0)
 （1）知识更新快；（2）训练成本高；（3）语料难以收集
@@ -54,7 +54,7 @@ RAG评价技术
 
 
 
-**二、茴香豆部署**
+# 二、茴香豆部署
 （1）创建开发机：conda-11.7，30% A100
 
 （2）复制虚拟环境
@@ -67,30 +67,30 @@ conda env list
 conda activate InternLM2_Huixiangdou
 （4）下载基础文件：
 基础模型和参数（ InternLM2-Chat-7B）
-# 创建模型文件夹
+创建模型文件夹
 cd /root && mkdir models
 
-# 复制BCE模型
+复制BCE模型
 ln -s /root/share/new_models/maidalun1020/bce-embedding-base_v1 /root/models/bce-embedding-base_v1
 ln -s /root/share/new_models/maidalun1020/bce-reranker-base_v1 /root/models/bce-reranker-base_v1
 
-# 复制大模型参数（下面的模型，根据作业进度和任务进行**选择一个**就行）
+复制大模型参数（下面的模型，根据作业进度和任务进行**选择一个**就行）
 ln -s /root/share/new_models/Shanghai_AI_Laboratory/internlm2-chat-7b /root/models/internlm2-chat-7b
 
 （5）下载茴香豆所需依赖
 
-# 安装 python 依赖
-# pip install -r requirements.txt
+安装 python 依赖
+pip install -r requirements.txt
 
 pip install protobuf==4.25.3 accelerate==0.28.0 aiohttp==3.9.3 auto-gptq==0.7.1 bcembedding==0.1.3 beautifulsoup4==4.8.2 einops==0.7.0 faiss-gpu==1.7.2 langchain==0.1.14 loguru==0.7.2 lxml_html_clean==0.1.0 openai==1.16.1 openpyxl==3.1.2 pandas==2.2.1 pydantic==2.6.4 pymupdf==1.24.1 python-docx==1.1.0 pytoml==0.1.21 readability-lxml==0.8.1 redis==5.0.3 requests==2.31.0 scikit-learn==1.4.1.post1 sentence_transformers==2.2.2 textract==1.6.5 tiktoken==0.6.0 transformers==4.39.3 transformers_stream_generator==0.0.5 unstructured==0.11.2
 
-## 因为 Intern Studio 不支持对系统文件的永久修改，在 Intern Studio 安装部署的同学不建议安装 Word 依赖，后续的操作和作业不会涉及 Word 解析。
-## 想要自己尝试解析 Word 文件的同学，uncomment 掉下面这行，安装解析 .doc .docx 必需的依赖
-# apt update && apt -y install python-dev python libxml2-dev libxslt1-dev antiword unrtf poppler-utils pstotext tesseract-ocr flac ffmpeg lame libmad0 libsox-fmt-mp3 sox libjpeg-dev swig libpulse-dev
+因为 Intern Studio 不支持对系统文件的永久修改，在 Intern Studio 安装部署的同学不建议安装 Word 依赖，后续的操作和作业不会涉及 Word 解析。
+想要自己尝试解析 Word 文件的同学，uncomment 掉下面这行，安装解析 .doc .docx 必需的依赖
+apt update && apt -y install python-dev python libxml2-dev libxslt1-dev antiword unrtf poppler-utils pstotext tesseract-ocr flac ffmpeg lame libmad0 libsox-fmt-mp3 sox libjpeg-dev swig libpulse-dev
 
 （6）从茴香豆官方仓库下载茴香豆。
 cd /root
-# 克隆代码仓库
+克隆代码仓库
 git clone https://github.com/internlm/huixiangdou && cd huixiangdou
 git checkout b9bc427
 
@@ -178,7 +178,7 @@ echo '[
 # 创建向量数据库存储目录
 cd /root/huixiangdou && mkdir workdir 
 
-# 分别向量化知识语料、接受问题和拒绝问题中后保存到 workdir
+分别向量化知识语料、接受问题和拒绝问题中后保存到 workdir
 python3 -m huixiangdou.service.feature_store --sample ./test_queries.json
 
 向量数据库的创建需要等待一小段时间，过程约占用 1.6G 显存。
@@ -191,10 +191,10 @@ python3 -m huixiangdou.service.feature_store --sample ./test_queries.json
 （9）运行茴香豆测试效果
      我们已经提取了知识库特征，并创建了对应的向量数据库。现在，让我们来测试一下效果：
 命令行运行：
-# 填入问题
+填入问题
 sed -i '74s/.*/    queries = ["huixiangdou 是什么？", "茴香豆怎么部署到微信群", "今天天气怎么样？"]/' /root/huixiangdou/huixiangdou/main.py
 
-# 运行茴香豆
+运行茴香豆
 cd /root/huixiangdou/
 python3 -m huixiangdou.main --standalone
 
