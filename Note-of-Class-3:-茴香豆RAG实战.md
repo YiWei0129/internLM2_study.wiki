@@ -175,7 +175,7 @@ echo '[
 ]' > ./test_queries.json
 
 在确定好语料来源后，运行下面的命令，创建 RAG 检索过程中使用的向量数据库：
-# 创建向量数据库存储目录
+创建向量数据库存储目录
 cd /root/huixiangdou && mkdir workdir 
 
 分别向量化知识语料、接受问题和拒绝问题中后保存到 workdir
@@ -199,10 +199,11 @@ cd /root/huixiangdou/
 python3 -m huixiangdou.main --standalone
 
 ![image](https://github.com/YiWei0129/internLM2_study/assets/59873277/8c7cb142-4987-4a52-8aad-4429bbbad608)
+![image](https://github.com/YiWei0129/internLM2_study/assets/59873277/be117f75-c010-4043-a76f-b4c07aed4a85)
+![image](https://github.com/YiWei0129/internLM2_study/assets/59873277/f690047e-53fe-4833-bd02-4a044239ac43)
 
-![image](https://github.com/YiWei0129/internLM2_study/assets/59873277/51d9f518-d449-464d-9be8-ff2057f88517)
 
-![image](https://github.com/YiWei0129/internLM2_study/assets/59873277/9878f82d-9279-473b-9846-5719912c72d5)
+
 
 
 
