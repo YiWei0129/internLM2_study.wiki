@@ -53,7 +53,7 @@ ls
 ![image](https://github.com/YiWei0129/internLM2_study/assets/59873277/f7b021a8-c52d-4715-849f-3684ba84bf0a)
 
 
-## (5) 使用Transformer库运行拖鞋
+## (5) 使用Transformer库运行
 
 点击左上角的图标，打开VSCode。
 
@@ -72,7 +72,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 tokenizer = AutoTokenizer.from_pretrained("/root/internlm2-chat-1_8b", trust_remote_code=True)
 
-# Set `torch_dtype=torch.float16` to load model in float16, otherwise it will be loaded as float32 and cause OOM Error.
+
 model = AutoModelForCausalLM.from_pretrained("/root/internlm2-chat-1_8b", torch_dtype=torch.float16, trust_remote_code=True).cuda()
 model = model.eval()
 
