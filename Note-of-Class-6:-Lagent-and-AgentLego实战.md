@@ -1,9 +1,10 @@
-三、Lagent实战
-（1）创建开发机：创建开发机界面选择镜像为 Cuda12.2-conda，并选择 GPU 为30% A100
-（2）配置 conda 环境
+# 三、Lagent实战
+## （1）创建开发机
+创建开发机界面选择镜像为 Cuda12.2-conda，并选择 GPU 为30% A100
+## （2）配置 conda 环境
 mkdir -p /root/agent
 studio-conda -t agent -o pytorch-2.1.2
-（3）安装 Lagent 和 AgentLego
+## （3）安装 Lagent 和 AgentLego
 为了方便使用 Lagent 的 Web Demo 以及 AgentLego 的 WebUI，选择直接从源码进行安装。
 Terminal:
 [
@@ -14,15 +15,15 @@ cd lagent && git checkout 581d9fb && pip install -e . && cd ..
 git clone https://gitee.com/internlm/agentlego.git
 cd agentlego && git checkout 7769e0d && pip install -e . && cd ..
 ]
-(4) 安装其他依赖
+## (4) 安装其他依赖
 terminal:
 [conda activate agent
 pip install lmdeploy==0.3.0]
 
-(5) 准备tutorial
+## (5) 准备tutorial
 cd /root/agent
 git clone -b camp2 https://gitee.com/internlm/Tutorial.git
-（6）Lagent Web Demo
+## （6）Lagent Web Demo
 Lagent 的 Web Demo 需要用到 LMDeploy 所启动的 api_server，因此我们首先按照下图指示在 vscode terminal 中执行如下代码使用 LMDeploy 启动一个 api_server。
 
 conda activate agent
@@ -49,7 +50,8 @@ streamlit run internlm2_agent_web_demo.py --server.address 127.0.0.1 --server.po
 我们输入“请帮我搜索 InternLM2 Technical Report” 以让模型搜索书生·浦语2的技术报告。效果如下图所示，可以看到模型正确输出了 InternLM2 技术报告的相关信息。
 
 
-（7）AgentLego使用
+## （7）AgentLego使用
+
 1)  直接使用 AgentLego
 terminal: 
 cd /root/agent
@@ -65,14 +67,11 @@ import re
 import cv2
 from agentlego.apis import load_tool
 
-# load tool
 tool = load_tool('ObjectDetection', device='cuda')
 
-# apply tool
 visualization = tool('/root/agent/road.jpg')
 print(visualization)
 
-# visualize
 image = cv2.imread('/root/agent/road.jpg')
 
 preds = visualization.split('\n')
@@ -85,6 +84,7 @@ for pred in preds:
     cv2.putText(image, f'{name} {score}', (x1, y1), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 1)
 
 cv2.imwrite('/root/agent/road_detection_direct.jpg', image)
+
 4）执行程序
 python /root/agent/direct_use.py
 
