@@ -56,9 +56,11 @@ streamlit run internlm2_agent_web_demo.py --server.address 127.0.0.1 --server.po
 terminal: 
 cd /root/agent
 wget http://download.openmmlab.com/agentlego/road.jpg
-### 2) 安装工具
+
+安装工具
 AgentLego 所实现的目标检测工具是基于 mmdet (MMDetection) 算法库中的 RTMDet-Large 模型，因此我们首先安装 mim，然后通过 mim 工具来安装 mmdet。
-### 3) 新建文件
+
+新建文件
 touch /root/agent/direct_use.py
 
 在该文件粘贴：
@@ -85,7 +87,7 @@ for pred in preds:
 
 cv2.imwrite('/root/agent/road_detection_direct.jpg', image)
 
-### 4）执行程序
+执行程序
 python /root/agent/direct_use.py
 
 
@@ -93,12 +95,12 @@ python /root/agent/direct_use.py
 
 
 
-### 5) 作为智能体工具使用
-5.1 修改相关文件；
+### 2) 作为智能体工具使用
+修改相关文件；
 由于 AgentLego 算法库默认使用 InternLM2-Chat-20B 模型，因此我们首先需要修改 /root/agent/agentlego/webui/modules/agents/lagent_agent.py 文件的第 105行位置，将 internlm2-chat-20b 修改为 internlm2-chat-7b，即
 
 
-5.2 使用 LMDeploy 部署
+使用 LMDeploy 部署
 在 vscode terminal 中执行如下代码使用 LMDeploy 启动一个 api_server。
 conda activate agent
 lmdeploy serve api_server /root/share/new_models/Shanghai_AI_Laboratory/internlm2-chat-7b \
@@ -107,7 +109,7 @@ lmdeploy serve api_server /root/share/new_models/Shanghai_AI_Laboratory/internlm
                             --cache-max-entry-count 0.1
 
 
-5.3 启动 AgentLego WebUI
+启动 AgentLego WebUI
 新建terminal
 conda activate agent
 cd /root/agent/agentlego/webui
