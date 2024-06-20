@@ -29,15 +29,15 @@ cd lagent && git checkout 581d9fb && pip install -e . && cd ..
 git clone https://gitee.com/internlm/agentlego.git
 cd agentlego && git checkout 7769e0d && pip install -e . && cd ..
 ]
-## (4) 安装其他依赖
+## （4）安装其他依赖
 terminal:
 [conda activate agent
 pip install lmdeploy==0.3.0]
 
-## (5) 准备tutorial
+## （5）准备tutorial
 cd /root/agent
 git clone -b camp2 https://gitee.com/internlm/Tutorial.git
-## (6) Lagent Web Demo
+## （6）Lagent Web Demo
 Lagent 的 Web Demo 需要用到 LMDeploy 所启动的 api_server，因此我们首先按照下图指示在 vscode terminal 中执行如下代码使用 LMDeploy 启动一个 api_server。
 
 conda activate agent
