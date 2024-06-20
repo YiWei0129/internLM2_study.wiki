@@ -23,7 +23,7 @@ pip install lmdeploy==0.3.0]
 ## (5) 准备tutorial
 cd /root/agent
 git clone -b camp2 https://gitee.com/internlm/Tutorial.git
-## （6）Lagent Web Demo
+## (6) Lagent Web Demo
 Lagent 的 Web Demo 需要用到 LMDeploy 所启动的 api_server，因此我们首先按照下图指示在 vscode terminal 中执行如下代码使用 LMDeploy 启动一个 api_server。
 
 conda activate agent
@@ -52,13 +52,13 @@ streamlit run internlm2_agent_web_demo.py --server.address 127.0.0.1 --server.po
 
 ## （7）AgentLego使用
 
-1)  直接使用 AgentLego
+### 1)  直接使用 AgentLego
 terminal: 
 cd /root/agent
 wget http://download.openmmlab.com/agentlego/road.jpg
-2) 安装工具
+### 2) 安装工具
 AgentLego 所实现的目标检测工具是基于 mmdet (MMDetection) 算法库中的 RTMDet-Large 模型，因此我们首先安装 mim，然后通过 mim 工具来安装 mmdet。
-3) 新建文件
+### 3) 新建文件
 touch /root/agent/direct_use.py
 
 在该文件粘贴：
@@ -85,7 +85,7 @@ for pred in preds:
 
 cv2.imwrite('/root/agent/road_detection_direct.jpg', image)
 
-4）执行程序
+### 4）执行程序
 python /root/agent/direct_use.py
 
 
@@ -93,7 +93,7 @@ python /root/agent/direct_use.py
 
 
 
-5) 作为智能体工具使用
+### 5) 作为智能体工具使用
 5.1 修改相关文件；
 由于 AgentLego 算法库默认使用 InternLM2-Chat-20B 模型，因此我们首先需要修改 /root/agent/agentlego/webui/modules/agents/lagent_agent.py 文件的第 105行位置，将 internlm2-chat-20b 修改为 internlm2-chat-7b，即
 
